@@ -449,15 +449,16 @@ window.openComplaintModal = function(id) {
                     <p style="font-size: 1.1rem; line-height: 1.6;">${c.description}</p>
                 </div>
                 
-                ${c.image_url ? `<img src="${c.image_url}" class="modal-img" alt="Proof Image">` : ''}
+                ${c.image_url ? `<img src="${BACKEND_URL}${c.image_url}" class="modal-img" alt="Proof Image">` : ''}
                 ${c.resolution_image_url ? `
                     <div style="margin-top:1rem; padding: 1rem; border: 1px solid var(--success); background: rgba(16, 185, 129, 0.1); border-radius: 8px;">
                         <h4 style="color: var(--success); margin-bottom: 0.5rem"><i class="fa fa-check-circle"></i> Resolution Proof</h4>
-                        <img src="${c.resolution_image_url}" class="modal-img" alt="Resolution Image" style="margin:0">
+                        <img src="${BACKEND_URL}${c.resolution_image_url}" class="modal-img" alt="Resolution Image" style="margin:0">
                     </div>
                 ` : ''}
                 
                 <div style="margin-top: 1rem; color: #94a3b8; display: flex; flex-direction:column; gap:0.5rem">
+                    <p><i class="fa fa-map-marker-alt"></i> Location: <a href="https://www.openstreetmap.org/?mlat=${c.latitude}&mlon=${c.longitude}#map=16/${c.latitude}/${c.longitude}" target="_blank" style="color: #3b82f6; text-decoration: none;">View on OpenStreetMap</a> (${c.latitude.toFixed(4)}, ${c.longitude.toFixed(4)})</p>
                     <p><i class="fa fa-calendar"></i> Reported: ${new Date(c.created_at).toLocaleString()}</p>
                     <p style="color: ${c.is_overdue ? '#ef4444' : '#94a3b8'}">
                         <i class="fa fa-clock"></i> Deadline: ${new Date(c.deadline).toLocaleString()} 
